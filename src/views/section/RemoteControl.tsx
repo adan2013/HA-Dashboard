@@ -6,7 +6,6 @@ import TableRestaurantOutlinedIcon from '@mui/icons-material/TableRestaurantOutl
 import DoorSlidingOutlinedIcon from '@mui/icons-material/DoorSlidingOutlined'
 import PowerSettingsNewOutlinedIcon from '@mui/icons-material/PowerSettingsNewOutlined'
 import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined'
-import WbSunnyOutlinedIcon from '@mui/icons-material/WbSunnyOutlined'
 import WbTwilightIcon from '@mui/icons-material/WbTwilight'
 import ArrowBackOutlinedIcon from '@mui/icons-material/ArrowBackOutlined'
 import ArrowForwardOutlinedIcon from '@mui/icons-material/ArrowForwardOutlined'
@@ -121,24 +120,20 @@ const categories: RemoteCategoryContent[] = [
             {
               icon: <MenuBookOutlinedIcon />,
               label: 'Reading mode',
-              sub: '2×: Minimal mode'
-            },
-            {
-              icon: <WbSunnyOutlinedIcon />,
-              label: 'Daily mode',
-              sub: '2×: Max light'
-            },
-            {
-              ...turnOffButton,
-              label: '2×: All rooms',
-              sub: 'Hold: Turn off all',
-              iconOnly: false
+              sub: '2×: Neutral'
             },
             {
               icon: <WbTwilightIcon />,
-              label: 'Shelves: 40%',
-              sub: '2×: 70% · Hold: Off'
-            }
+              label: 'Shelves: Dimmer',
+              sub: '2×: Brighter'
+            },
+            {
+              ...turnOffButton,
+              label: 'Turn off room',
+              sub: '2×: Panic mode · Hold: All off',
+              iconOnly: false
+            },
+            null
           ]}
         />
         <RemoteControlTile
