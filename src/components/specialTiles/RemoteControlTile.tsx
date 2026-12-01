@@ -54,7 +54,7 @@ const SwitchButton = ({
 
 type SwitcherProps = {
   entityId: string
-  buttons: Button[]
+  buttons: (Button | null)[]
   supportedActions: SupportedActions
 }
 
@@ -83,7 +83,7 @@ const Switcher = ({ entityId, buttons, supportedActions }: SwitcherProps) => (
 type RemoteControlTileProps = {
   title: string
   entityId: string
-  buttons: Button[]
+  buttons: (Button | null)[]
   supportedActions: SupportedActions
 }
 
