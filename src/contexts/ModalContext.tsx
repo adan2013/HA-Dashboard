@@ -1,6 +1,8 @@
 import {
   createContext,
+  lazy,
   ReactElement,
+  Suspense,
   useContext,
   useState,
   useMemo,
@@ -26,8 +28,13 @@ import CameraViewBody from '../components/modals/bodies/CameraViewBody'
 import TriggerNotificationBody from '../components/modals/bodies/TriggerNotificationBody'
 import CountdownResetBody from '../components/modals/bodies/CountdownResetBody'
 import BackendLogsBody from '../components/modals/bodies/BackendLogsBody'
+import Spinner from '../components/basic/Spinner'
 import TimeRangeScheduleBody from '../components/modals/bodies/TimeRangeScheduleBody'
 import RadiatorScheduleBody from '../components/modals/bodies/RadiatorScheduleBody'
+
+const ChangelogBody = lazy(
+  () => import('../components/modals/bodies/ChangelogBody')
+)
 
 type ProviderProps = {
   children: ReactElement
@@ -133,6 +140,12 @@ export const ModalContextProvider = ({ children }: ProviderProps) => {
         return <ServiceStatusTableBody />
       case 'backendLogs':
         return <BackendLogsBody />
+      case 'changelog':
+        return (
+          <Suspense fallback={<Spinner />}>
+            <ChangelogBody />
+          </Suspense>
+        )
       case 'batteryList':
         return <BatteryListBody />
       case 'weather':

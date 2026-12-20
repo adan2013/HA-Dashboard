@@ -178,6 +178,20 @@ describe('BackendWebSocketAPI', () => {
     await expect(request).resolves.toEqual([batteryEntity])
   })
 
+  it('receives backend Markdown for the matching changelog request', async () => {
+    const backend = new BackendWebSocketAPI()
+    const socket = authenticate(backend)
+    const request = backend.getBackendChangelog()
+    const message = socket.sent.at(-1)
+    expect(message).toMatchObject({ type: 'getBackendChangelog' })
+    socket.receive({
+      type: 'backendChangelogResult',
+      requestId: message.requestId,
+      data: '# Backend changelog'
+    })
+    await expect(request).resolves.toBe('# Backend changelog')
+  })
+
   it('should request and receive the latest backend logs', async () => {
     const backend = new BackendWebSocketAPI()
     const socket = authenticate(backend)

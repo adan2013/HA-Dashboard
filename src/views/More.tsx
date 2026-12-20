@@ -19,8 +19,10 @@ import { useBackendStatus } from '../api/hooks'
 import ServiceValueTile from '../components/backendTiles/ServiceValueTile'
 import TileValueBody from '../components/backendTiles/TileValueBody'
 
-const formatBalance = (value: number | string) =>
-  typeof value === 'number' ? value.toFixed(2) : value
+const formatBalance = (value: number) => {
+  const [main, decimal] = value.toFixed(2).split('.')
+  return { main, decimal, unit: 'PLN' }
+}
 
 const More = () => {
   const navigate = useNavigate()
@@ -48,10 +50,14 @@ const More = () => {
       <TileGroup name="Info">
         <Tile
           title="Dashboard version"
+          subtitle="Open changelog"
+          onClick={() => modal.openModal('changelog', { source: 'frontend' })}
           customBody={<TileValueBody>{getPackageVersion()}</TileValueBody>}
         />
         <ServiceValueTile
           title="Backend version"
+          subtitle="Open changelog"
+          onClick={() => modal.openModal('changelog', { source: 'backend' })}
           serviceName="backend"
           helperName="version"
         />
@@ -62,7 +68,6 @@ const More = () => {
         />
         <ServiceValueTile
           title="SMS service balance"
-          subtitle="PLN"
           serviceName="sms"
           helperName="balance"
           formatValue={formatBalance}

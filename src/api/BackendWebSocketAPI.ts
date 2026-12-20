@@ -250,6 +250,10 @@ class BackendWebSocketAPI extends WebSocketConnector {
     return this.request('getBackendLogs', {}) as Promise<BackendLogEntry[]>
   }
 
+  public getBackendChangelog(): Promise<string> {
+    return this.request('getBackendChangelog', {}) as Promise<string>
+  }
+
   private request(type: string, payload: object): Promise<unknown> {
     if (this.authenticationState !== 'authenticated') {
       const rejected = Promise.reject(
@@ -382,6 +386,7 @@ class BackendWebSocketAPI extends WebSocketConnector {
       case 'entityHistoryResult':
       case 'batteryEntitiesResult':
       case 'backendLogsResult':
+      case 'backendChangelogResult':
         this.resolveRequest(msg)
         break
       case 'ping':
