@@ -10,11 +10,16 @@ export type ModalType =
   | 'historyChart'
   | 'serviceStatus'
   | 'backendLogs'
+  | 'changelog'
   | 'batteryList'
   | 'weather'
   | 'cameraView'
   | 'triggerNotification'
   | 'timeRangeSchedule'
+
+export type ChangelogModalParams = {
+  source: 'frontend' | 'backend'
+}
 
 export type ConfirmationModalParams = {
   message?: string
@@ -64,6 +69,7 @@ export type TimeRangeScheduleModalParams = {
 }
 
 export type ModalParams =
+  | ChangelogModalParams
   | ConfirmationModalParams
   | CountdownResetModalParams
   | LightControlModalParams
